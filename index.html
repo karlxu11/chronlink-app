@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5e7">
+<title>同一片天空 · 愿山河常青，愿世界和平</title>
+<style>
+  :root { --pine:#113f38; --paper:#faf6e9; --gold:#a44823; --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",SimSun,serif; }
+  * { box-sizing:border-box }
+  html { scroll-behavior:smooth }
+  body { margin:0; color:var(--pine); background:var(--paper); font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif }
+  h1,h2,p { margin:0 }
+  a,button { color:inherit; font:inherit; text-decoration:none; cursor:pointer }
+  button { background:none; border:none; padding:0 }
+  :focus-visible { outline:3px solid #b34e28; outline-offset:6px }
+  svg { display:block }
+  .wrap { width:84%; max-width:1580px; margin:auto }
+  .cover { isolation:isolate; position:relative; overflow:hidden; height:clamp(max(680px,56.25vw),100svh,71vw);
+    background:radial-gradient(ellipse at 16% 48%,#fffaeb 6%,transparent 58%),linear-gradient(115deg,#f8f3df 10%,#f2f1dc 43%,#acd6cd 100%) }
+  .scene { position:absolute; width:100%; height:auto; bottom:clamp(-3.75vw,60svh - 37.5vw,0px); right:0; z-index:-1; mask-image:linear-gradient(transparent,#000 16%) }
+  header,nav,.brand,.lang,.cta,.back,footer { display:flex; align-items:center }
+  header,footer { justify-content:space-between }
+  header { padding:clamp(22px,3vw,56px) 0 }
+  .brand { gap:11px; font:bold clamp(18px,1.55vw,28px) var(--serif); letter-spacing:.09em }
+  .brand svg { width:2em; height:2em }
+  nav { gap:clamp(20px,3vw,55px); font-size:clamp(14px,1.07vw,19px); font-weight:500 }
+  nav a:hover,.back:hover { text-decoration:underline; text-underline-offset:.4em }
+  .lang { gap:7px; font:600 .92em Arial,sans-serif; padding:.66em 1em; border:1px solid #174f4559; border-radius:2em }
+  .lang:hover { background:#fff7 }
+  .intro { position:absolute; left:8%; bottom:min(34.5%,22.5vw); width:46% }
+  .eyebrow { display:flex; align-items:center; gap:15px; font:600 clamp(11px,.86vw,16px)/1.35 Arial,sans-serif; letter-spacing:.24em; color:var(--gold) }
+  .eyebrow::before { content:""; width:3em; height:1px; background:currentColor }
+  h1 { font:700 clamp(56px,5.45vw,110px)/1.29 var(--serif); letter-spacing:.065em; margin:.27em 0 .32em }
+  h1 span { display:block }
+  .copy { font-size:clamp(15px,1.22vw,24px); color:#365f55; line-height:1.95; letter-spacing:.04em }
+  .copy span { display:block }
+  .cta { gap:1.6em; width:fit-content; margin-top:2em; padding:.95em 1.65em; background:var(--pine); color:white; border-radius:3em; font-size:clamp(15px,1.15vw,22px); letter-spacing:.04em; transition:background .25s }
+  .cta:hover { background:#276653 }
+  .cta svg { transition:transform .25s }
+  .cta:hover svg { transform:translateY(3px) }
+  section.wrap { display:grid; grid-template-columns: 4fr 5fr; gap:8%; padding:clamp(72px,8vw,150px) 0; align-items:start }
+  h2 { font:700 clamp(32px,3.15vw,64px)/1.32 var(--serif); margin:.52em 0 }
+  .note { color:#48685d }
+  .item { display:flex; gap:1.1em; align-items:center; cursor:pointer; padding:1.22em 0; border-top:1px solid #174f4538 }
+  .item:last-of-type { border-bottom:1px solid #174f4538 }
+  .item:hover { color:#387763 }
+  .item input { flex:none; appearance:none; width:26px; height:26px; margin:0; border:1px solid #749589; border-radius:50%; cursor:pointer }
+  .item input:checked { background:var(--pine); border-color:var(--pine) }
+  .item input:checked::after { content:""; display:block; margin:4px 8px; width:6px; height:12px; border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg) }
+  output { display:block; margin-top:1.8em; color:var(--gold); font-size:.9em }
+  #letter { background:#17483e; color:#fdf8e8; padding:clamp(58px,7vw,130px) 8% }
+  #letter article { max-width:690px; margin:auto }
+  #letter p { margin-top:1.15em; line-height:2; font-size:clamp(16px,1.25vw,21px); color:#e4efdf }
+  #letter .eyebrow { color:#f2c685 }
+  footer { gap:16px; font-size:14px; padding:26px 0 }
+  .back { gap:10px; white-space:nowrap }
+  :lang(en) h1 { font-size:4.55vw; line-height:1.12; letter-spacing:-.045em }
+  :lang(en) .copy { max-width:29em; letter-spacing:0; line-height:1.65 }
+  @media (min-width:1001px) and (min-aspect-ratio:5/3) {
+    .intro { bottom:32% }
+    header { padding-block:2.3vw }
+    h1 { font-size:5.16vw }
+    .cta { margin-top:1.55em }
+  }
+  @media (max-width:1000px) and (min-width:801px) {
+    .intro { bottom:36%; width:52% }
+    .copy { font-size:14px }
+    h1 { font-size:5.8vw }
+  }
+  @media (max-width:800px) {
+    .wrap { width:88% }
+    header { padding:22px 0 }
+    .brand { font-size:17px; gap:7px }
+    nav { gap:17px; font-size:13px }
+    .lang { padding:8px 10px }
+    .cover { height:auto; background:linear-gradient(160deg,#f7f2df,#fff9e9 36%,#abd7cd 95%) }
+    .scene { bottom:0; width:148%; right:-9% }
+    .intro { position:relative; inset:auto; width:88%; margin:auto; padding:clamp(35px,6vh,82px) 0 72vw }
+    h1 { font-size:clamp(40px,11vw,68px); line-height:1.28; margin:.32em 0 }
+    .copy { font-size:clamp(14px,3.45vw,19px); letter-spacing:0; line-height:1.8 }
+    .cta { margin-top:1.45em; font-size:14px; padding:.85em 1.45em; gap:1.1em }
+    :lang(en) h1 { font-size:min(9.8vw,65px) }
+    section.wrap { display:block }
+    output { margin:1.1em 0 2em }
+    #letter { padding-inline:6% }
+  }
+  @media (max-width:480px) {
+    nav a:first-child { display:none }
+    .brand { font-size:16px }
+    .intro { padding-bottom:85vw }
+    .scene { width:160%; right:-11% }
+    .eyebrow { font-size:10px }
+    :lang(en) .copy span { display:inline }
+    .copy { max-width:22em }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto }
+    .cta,.cta svg { transition:none }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="cover" id="top">
+    <header class="wrap">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="2"/>
+          <path fill="currentColor" d="M3 26Q10 21 21 27T41 26Q38 42 22 42T3 26"/>
+          <path d="M5 31Q12 27 21 32T38 32" stroke="#f8f3df" stroke-width="1.8"/>
+          <path fill="currentColor" d="M21 27Q19 10 34 9Q34 21 23 23L30 14Q23 20 21 27M19 24Q10 24 10 14Q20 14 19 24"/>
+        </svg>
+        <span data-en="One Sky">同一片天空</span>
+      </a>
+      <nav>
+        <a href="#actions" data-en="Take action">今日行动</a>
+        <a href="#letter" data-en="Our letter">一封来信</a>
+        <button class="lang" type="button" aria-label="Switch to English">
+          <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="8.6"/><ellipse cx="10" cy="10" rx="3.7" ry="8.6"/><path d="M2 10H18"/>
+          </svg><span>EN</span>
+        </button>
+      </nav>
+    </header>
+    <div class="intro">
+      <div class="eyebrow">FOR NATURE &amp; PEACE</div>
+      <h1><span data-en="A greener Earth.">愿山河常青，</span><span data-en="A world at peace.">愿世界和平。</span></h1>
+      <p class="copy"><span data-en="A river flows through many homes. ">河流穿过许多家园，飞鸟越过无数边界。</span><span data-en="A bird crosses borders without ever seeing them.">在同一片天空下，守护自然，彼此善待。</span></p>
+      <a class="cta" href="#actions"><span data-en="Take a small step">从一件小事开始</span>
+        <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
+      </a>
+    </div>
+    <svg class="scene" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="sun" x2="0" y2="1">
+          <stop stop-color="#ffd37c"/><stop offset="1" stop-color="#e98c4d"/>
+        </linearGradient>
+        <linearGradient id="lake" x2=".3" y2="1">
+          <stop stop-color="#b9dfc2"/><stop offset=".5" stop-color="#72bdb1"/><stop offset="1" stop-color="#2f908c"/>
+        </linearGradient>
+        <linearGradient id="haze" x2="0" y2="1">
+          <stop stop-color="#77afa3"/><stop offset="1" stop-color="#dbe4bc"/>
+        </linearGradient>
+        <linearGradient id="wing" x2=".3" y2="1">
+          <stop stop-color="#fffef4"/><stop offset=".72" stop-color="#fffdf1"/><stop offset="1" stop-color="#efdfb9"/>
+        </linearGradient>
+        <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/>
+        </filter>
+        <path id="bird" d="M0 2Q11 0 16 10Q20 -2 36 -4Q21 1 17 15Q10 5 0 2" fill="currentColor"/>
+        <path id="pine" d="M0 0-2-18-21-14-10-29-19-27-8-45-14-43-4-63-10-60 0-89 10-58 5-61 15-40 8-44 19-25 11-28 22-13 2-17 2 0Z"/>
+        <g id="woods">
+          <use href="#pine" transform="translate(0 0) scale(.53)"/><use href="#pine" transform="translate(13 2) scale(.34 .63)"/>
+          <use href="#pine" transform="translate(26 0) scale(.4)"/><use href="#pine" transform="translate(38 3) scale(.6 .78)"/>
+          <use href="#pine" transform="translate(52 1) scale(.5 .44)"/><use href="#pine" transform="translate(68 0) scale(.72)"/>
+          <use href="#pine" transform="translate(83 3) scale(.39 .49)"/><use href="#pine" transform="translate(94 1) scale(.38)"/>
+        </g>
+        <g id="home">
+          <path fill="#ffedc7" d="M0 0V-26L17-42 33-26V0Z"/><path fill="#e8b575" d="M33 0V-26H68V0Z"/>
+          <path fill="#aa4930" d="M-4-25 17-46 55-46 74-25H31L17-41 2-25Z"/>
+          <path fill="#364d3b" d="M12 0V-17H21V0ZM41-19h6v9h-6ZM56-19h6v9h-6Z"/>
+        </g>
+        <g id="flowers" stroke="#9aaf61" fill="none" stroke-width="1.5">
+          <path d="M0 0Q4-21-9-42M-1-25Q2-34 14-40M16-1Q21-24 33-30"/>
+          <path fill="#abb75f" stroke="none" d="M0-10Q-19-11-20-30Q-4-24 0-10M0-5Q-1-23 16-27Q15-13 0-5M18-7Q23-21 42-18Q33-9 18-7"/>
+          <g fill="#ffd285" stroke="none"><circle cx="-9" cy="-42" r="4"/><circle cx="14" cy="-40" r="3"/><circle cx="33" cy="-30" r="5"/></g>
+        </g>
+      </defs>
+      <!-- 日光与远云 -->
+      <circle cx="1040" cy="392" r="214" fill="none" stroke="#fff9df" stroke-width="1.4"/>
+      <circle cx="1040" cy="392" r="198" fill="url(#sun)"/>
+      <g fill="#fff9e4" opacity=".84">
+        <path d="M1156 377Q1182 367 1218 366Q1235 342 1270 348Q1307 302 1357 325Q1386 277 1440 277V377Z"/>
+        <path d="M542 481Q572 469 640 468Q672 430 715 446Q744 431 757 440Q791 383 857 413Q897 422 907 457Q956 454 985 481Z"/>
+        <path d="M518 498H891Q798 514 518 498M1169 391H1440V400Z"/>
+      </g>
+      <g color="#31645b">
+        <use href="#bird" transform="translate(676 343) rotate(-10) scale(.78)"/>
+        <use href="#bird" transform="translate(712 309) rotate(8) scale(1.02)"/>
+        <use href="#bird" transform="translate(762 292) rotate(18) scale(.53)"/>
+        <use href="#bird" transform="translate(1316 261) rotate(3) scale(.72)"/>
+        <use href="#bird" transform="translate(1368 226) rotate(-8) scale(.45)"/>
+      </g>
+      <!-- 白鸽和橄榄枝 -->
+      <g transform="rotate(-7 1020 375)">
+        <path fill="#e7e8cf" d="M994 410Q937 393 915 333Q904 298 887 263Q882 255 891 259Q917 271 937 304Q919 262 922 248Q925 243 935 254Q955 277 972 317Q964 286 968 270Q971 262 981 275L1059 400Z"/>
+        <path fill="#f8f3dc" d="M967 383Q914 349 907 295Q928 316 947 332L940 296Q962 315 992 354Z"/>
+        <path fill="#e1e8d5" d="M1072 425Q1151 422 1237 395Q1230 415 1200 428Q1245 429 1266 439Q1258 453 1224 455Q1246 464 1248 476Q1220 487 1186 474Q1201 481 1196 493Q1150 489 1070 449Z"/>
+        <path fill="#fffbea" d="M1050 420Q1155 423 1241 396Q1233 417 1163 435L1241 426Q1251 427 1267 438Q1230 449 1151 442Q1214 454 1248 474Q1214 478 1168 460Q1187 472 1196 491L1070 448Z"/>
+        <path fill="url(#wing)" d="M845 373C855 340 884 329 913 342C945 355 953 395 1012 389L1113 419L1159 456Q1115 445 1071 450C988 464 943 444 908 398Q888 372 845 373Z"/>
+        <path fill="#ebddbd" d="M932 420Q972 447 1023 429Q1063 415 1094 421L1134 449Q1090 442 1049 453Q982 463 932 420Z"/>
+        <path fill="#faf5df" d="M970 400C1008 367 1017 296 1080 276C1142 256 1194 222 1233 194Q1235 218 1186 256Q1229 233 1266 225Q1265 242 1203 281Q1247 261 1277 261Q1274 282 1198 312Q1243 298 1263 305Q1258 321 1189 339Q1231 335 1231 344Q1212 362 1164 365Q1210 369 1198 379Q1185 390 1146 387Q1175 394 1168 401Q1155 411 1125 407Q1143 418 1132 423Q1098 435 1044 429Z"/>
+        <path fill="url(#wing)" d="M959 394C1014 363 1006 298 1077 273Q1163 244 1233 194Q1228 226 1114 294Q1191 247 1266 225Q1253 256 1126 318Q1236 265 1277 261Q1258 286 1123 338Q1229 303 1263 305Q1244 326 1110 356Q1217 333 1231 344Q1211 362 1097 375Q1185 367 1198 379Q1170 391 1083 393Q1158 389 1168 401Q1147 410 1063 406Q1119 411 1132 423Q1066 433 1009 421Z"/>
+        <path fill="#fffef3" d="M922 367Q954 399 988 375Q1004 367 1039 322Q1055 302 1086 300Q1092 310 1070 325Q1101 312 1111 316Q1110 327 1089 338Q1119 334 1116 341Q1107 352 1082 357Q1104 356 1104 365Q1099 377 1065 377Q1093 379 1087 388Q1083 398 1050 395Q1068 402 1051 408Q995 426 945 401Z"/>
+        <circle cx="870" cy="356" r="4.5" fill="#163e37"/><circle cx="871" cy="355" r="1.25" fill="white"/>
+        <path fill="#ba592e" d="M849 363 820 376 851 373Z"/>
+        <path d="M858 393Q820 353 752 364M800 364 775 344M814 367 788 382" fill="none" stroke="#446a36" stroke-width="2.8" stroke-linecap="round"/>
+        <path fill="#3e724c" d="M760 364Q735 362 720 339Q745 338 760 364M778 361Q757 340 762 320Q782 327 778 361M787 363Q765 383 741 376Q761 359 787 363M810 366Q788 344 794 324Q813 337 810 366M816 369Q800 396 775 396Q787 375 816 369M834 376Q816 357 821 344Q838 352 834 376"/>
+      </g>
+      <!-- 山谷 -->
+      <path fill="url(#haze)" d="M0 628L90 638Q205 647 289 636Q329 631 403 614L481 604 516 583 554 579 635 541 652 544 700 522 728 538 756 542 800 517 831 507 873 477 915 495 938 491 1010 523 1056 519 1112 498 1141 500 1203 467 1221 464 1323 413 1397 452 1440 444V713H0Z"/>
+      <path fill="#fdf4cf" d="M765 539L797 515 834 503 872 474 916 493 938 489 975 510 943 502 926 506 913 503 919 515 886 499 875 502 865 491 845 510 841 504 816 516 807 527 807 520Z"/>
+      <path fill="#6ba297" d="M459 632L570 590 604 589 669 565 721 575 769 557 833 551 904 572 926 571 999 591 1039 580 1089 574 1143 542 1225 520 1284 478 1319 480 1396 438 1440 419V686H459Z"/>
+      <path fill="#49877e" d="M912 658Q974 609 1064 600Q1160 575 1221 532Q1250 506 1300 504L1356 472Q1377 451 1440 446V663Z"/>
+      <path fill="#326d66" d="M1006 648Q1125 602 1248 571T1440 474V666Z"/>
+      <path fill="#59938a" d="M118 663Q310 599 474 629Q547 628 609 602Q706 572 805 605T944 646L781 723H118Z"/>
+      <path fill="#30776e" d="M0 601Q166 647 326 648C441 695 553 581 702 627L819 664 0 796Z"/>
+      <path fill="#f3dfa5" d="M550 645Q825 638 1130 641L1171 780 521 816Z"/>
+      <!-- 河面与光影 -->
+      <path fill="url(#lake)" d="M0 651Q743 642 1440 645V900H0Z"/>
+      <path fill="#e1efd0" d="M691 668L1073 660 968 667 1045 671ZM980 676L1181 670 1122 675ZM568 701L885 694 755 703ZM489 737L869 717 735 732ZM598 783L957 750 791 770ZM601 812L838 797 805 803ZM617 863L952 823 935 834Z"/>
+      <path fill="#fff3b8" d="M821 650H1094L961 655 1000 660 922 664 992 672 903 676 960 680 858 686 900 679 866 674 920 669 873 663 941 657ZM828 693L964 690 900 697 953 700 804 706 863 699ZM810 716L937 712 906 718ZM758 745L864 739 851 744ZM722 766L817 759 792 765Z"/>
+      <path fill="#3d9084" opacity=".7" d="M1095 687L1440 671V900H939L795 886 1010 866 994 856 1091 837 1009 841 1204 808 1128 806 1318 764 1121 767 1220 742 965 747 1116 727 1052 723 1147 708 1002 703Z"/>
+      <g fill="#235b50">
+        <use href="#woods" transform="translate(1069 641) scale(.37)"/>
+        <use href="#woods" transform="translate(1101 638) scale(.51)"/>
+        <use href="#woods" transform="translate(1150 630) scale(.66)"/>
+        <use href="#woods" transform="translate(1209 617) scale(.8)"/>
+        <use href="#woods" transform="translate(1282 606) scale(1.15)"/>
+        <use href="#woods" transform="translate(1371 592) scale(1.45)"/>
+      </g>
+      <path fill="#255c50" d="M990 650Q1191 613 1267 601T1440 554V662Z"/>
+      <path fill="#a2b958" d="M1041 659Q1157 610 1312 620Q1382 615 1440 581V732L1161 686Z"/>
+      <path fill="#f3c870" d="M994 661Q1083 646 1230 647Q1147 655 1114 661Q1322 657 1440 615V645L1113 699Z"/>
+      <g>
+        <use href="#home" transform="translate(1134 638) scale(.56)"/>
+        <use href="#home" transform="translate(1193 641) scale(.78)"/>
+        <use href="#home" transform="translate(1250 641) scale(.53)"/>
+        <path d="M1169 642q-20-56 0-64q19 21 4 64M1185 641q-18-74 0-85q16 23 3 85M1301 640q-26-80 0-91q21 16 4 91" fill="#16483b"/>
+      </g>
+      <path fill="#669546" d="M1095 691Q1203 624 1440 639V759Z"/>
+      <path fill="#315e3e" d="M1008 700Q1197 674 1294 662T1440 642V736Z"/>
+      <path fill="#f8d292" d="M971 701Q1101 699 1172 700L1440 721V737Q1258 714 971 701"/>
+      <path fill="#124e45" d="M1102 708Q1314 680 1440 607V755Q1269 702 1102 708"/>
+      <g fill="#174e45">
+        <use href="#woods" transform="translate(1280 707) scale(1)"/><use href="#woods" transform="translate(1385 701) scale(1.9)"/>
+      </g>
+      <!-- 左岸田野与前景 -->
+      <path fill="#83a653" d="M0 619Q177 638 353 655Q421 677 556 646T761 667L400 819H0Z"/>
+      <g fill="#205e4e">
+        <use href="#woods" transform="translate(5 643) scale(.82)"/>
+        <use href="#woods" transform="translate(85 662) scale(.5)"/>
+        <use href="#woods" transform="translate(159 672) scale(.49)"/>
+        <use href="#woods" transform="translate(235 670) scale(.5)"/>
+        <use href="#woods" transform="translate(470 669) scale(.48)"/>
+        <use href="#woods" transform="translate(513 664) scale(.55)"/>
+        <use href="#woods" transform="translate(562 662) scale(.39)"/>
+        <use href="#woods" transform="translate(597 660) scale(.33)"/>
+      </g>
+      <path fill="#eabe63" d="M135 678Q326 702 481 665T752 668Q612 672 472 708L166 798Z"/>
+      <path fill="#366f43" d="M0 635Q158 656 292 675T636 700Q492 757 0 819Z"/>
+      <path fill="#165849" d="M0 648Q144 666 379 717L535 763 0 851Z"/>
+      <path fill="#f3d37d" d="M0 772Q321 737 490 717Q577 702 737 711Q478 745 273 830L0 860Z"/>
+      <path fill="#91ab4a" d="M0 716Q168 772 419 729Q556 702 704 715Q466 732 357 804L0 900Z"/>
+      <path fill="#4d854a" d="M0 677C202 791 472 759 574 767Q424 793 372 850L0 900Z"/>
+      <path fill="#194f40" d="M0 754Q233 802 396 794T694 848L315 900H0Z"/>
+      <g fill="#0c443b">
+        <use href="#woods" transform="translate(-39 774) scale(2.2 1.9)"/>
+        <use href="#woods" transform="translate(165 790) scale(1.52)"/>
+        <use href="#woods" transform="translate(291 798) scale(1.08)"/>
+        <use href="#woods" transform="translate(376 817) scale(.75)"/>
+      </g>
+      <path fill="#0d3e36" d="M0 737Q148 728 301 804Q437 813 513 845T760 900H0Z"/>
+      <path fill="#1d634d" d="M669 900Q838 838 1075 832Q1273 820 1440 731V900Z"/>
+      <g fill="#134b3e">
+        <use href="#woods" transform="translate(993 874) scale(1.04)"/>
+        <use href="#woods" transform="translate(1085 851) scale(1.56)"/>
+        <use href="#woods" transform="translate(1234 841) scale(2.37)"/>
+      </g>
+      <path fill="#0c3b34" d="M801 900Q896 858 1041 845T1288 790L1440 744V900Z"/>
+      <g>
+        <use href="#flowers" transform="translate(75 875) scale(1.95)"/>
+        <use href="#flowers" transform="translate(160 897) scale(1.58)"/>
+        <use href="#flowers" transform="translate(245 912) scale(1.23)"/>
+        <use href="#flowers" transform="translate(386 889) scale(.81)"/>
+        <use href="#flowers" transform="translate(474 910) scale(.78)"/>
+        <use href="#flowers" transform="translate(1113 899) scale(-1 1)"/>
+        <use href="#flowers" transform="translate(1270 905) scale(-1.9 1.9)"/>
+        <use href="#flowers" transform="translate(1351 867) scale(1.6)"/>
+        <use href="#flowers" transform="translate(1391 908) scale(1.4)"/>
+      </g>
+      <rect width="1440" height="900" filter="url(#grain)" opacity=".12" style="mix-blend-mode:multiply"/>
+    </svg>
+  </div>
+  <section id="actions" class="wrap" aria-labelledby="steps">
+    <div>
+      <div class="eyebrow">SMALL STEPS</div>
+      <h2 id="steps" data-en="One thing for today">今天，做一件小事</h2>
+      <p class="note" data-en="Pick one thing that fits your day. Check it off when you’re done.">挑一件顺手的事，做完了就打个勾。</p>
+      <output aria-live="polite">已完成 0 / 4</output>
+    </div>
+    <div>
+      <label class="item"><input type="checkbox"><span data-en="Bring a reusable cup and skip a disposable one.">出门带上自己的水杯，少用一个一次性杯子。</span></label>
+      <label class="item"><input type="checkbox"><span data-en="Walk a short trip you would usually take by car.">把一次短途乘车换成步行，看看沿路的树。</span></label>
+      <label class="item"><input type="checkbox"><span data-en="Give something you no longer use to a person who needs it.">把一件闲置的物品送给用得上它的人。</span></label>
+      <label class="item"><input type="checkbox"><span data-en="When you disagree, let the other person finish before you respond.">意见不同时，先听对方说完，再说自己的想法。</span></label>
+    </div>
+  </section>
+  <div id="letter">
+    <article>
+      <div class="eyebrow">A LETTER TO YOU</div>
+      <h2 data-en="To a friend under the same sky">致同一片天空下的你</h2>
+      <p data-en="Imagine folding a paper boat and setting it on the river near your home. It slips under a bridge, passes a field, and reaches the steps where another child sits after school.">想象一下，你在家门口的河里放了一只纸船。它穿过桥洞，绕过稻田，停在下游一座小镇的石阶旁。那里也有个刚放学的孩子，正蹲在水边。</p>
+      <p data-en="You may never meet. Yet the river you keep clean is the water that slips through that child’s fingers.">你们也许一辈子都不会见面。可你在上游守护的那一捧清水，正从那个孩子的指缝间流过。</p>
+      <p data-en="May every child have a river to play by and a home safe from war. May we care for the water we share and leave room for one another’s voices.">愿每个孩子都有可以嬉水的河岸，都能在没有战火的家园里安睡。愿我们珍惜共同的水土，也给彼此多留一点倾听和理解的余地。</p>
+    </article>
+  </div>
+</main>
+<footer class="wrap">
+  <span data-en="One Sky">同一片天空</span>
+  <a href="#top" class="back"><span data-en="Back to top">回到顶部</span> ↑</a>
+</footer>
+<script>
+  const lang = document.querySelector('.lang');
+  const words = document.querySelectorAll('[data-en]');
+  const boxes = document.querySelectorAll('.item input');
+  const titleZh = document.title;
+  const isEnglish = () => document.documentElement.lang === 'en';
+  function progress() {
+    const count = Array.from(boxes).filter(box => box.checked).length;
+    document.querySelector('output').textContent =
+      (isEnglish() ? 'Completed ' : '已完成 ') + count + ' / ' + boxes.length;
+  }
+  boxes.forEach(box => box.addEventListener('change', progress));
+  window.addEventListener('pageshow', progress);
+  words.forEach(el => { el.dataset.zh = el.textContent; });
+  lang.addEventListener('click', () => {
+    const english = !isEnglish();
+    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    document.title = english ? 'One Sky · A greener Earth. A world at peace.' : titleZh;
+    words.forEach(el => { el.textContent = english ? el.dataset.en : el.dataset.zh; });
+    lang.querySelector('span').textContent = english ? '中文' : 'EN';
+    lang.setAttribute('aria-label', english ? '切换至中文' : 'Switch to English');
+    progress();
+  });
+</script>
+</body>
+</html>
